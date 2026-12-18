@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romin PropCRM · Ahmedabad Real Estate OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ROMIN PROPCRM — DESIGN TOKENS (LIGHT-FIRST PREMIUM SAAS)
+   ========================================================= */
+:root {
+  --bg: #F6F8F7;
+  --surface: #FFFFFF;
+  --surface-2: #F0F4F3;
+  --line: #E2E8E6;
+  --line-2: #CFD8D5;
+  --fg: #111F1E;
+  --muted: #556664;
+  --faint: #849593;
+  --primary: #0D6E6E;
+  --primary-hover: #0A5858;
+  --primary-fg: #FFFFFF;
+  --primary-soft: #E0F2F1;
+  --gold: #B8862D;
+  --gold-soft: #FBF3E2;
+  --ok: #15803D;
+  --ok-soft: #DCFCE7;
+  --warn: #B45309;
+  --warn-soft: #FEF3C7;
+  --bad: #DC2626;
+  --bad-soft: #FEE2E2;
+  --info: #1D4ED8;
+  --info-soft: #DBEAFE;
+  --side: #0F1C1C;
+  --side-2: #182B2B;
+  --side-fg: #CBD5D4;
+  --side-muted: #788E8C;
+  --side-line: #1E3333;
+  --shadow: 0 1px 2px rgba(15, 28, 28, 0.04), 0 6px 18px -6px rgba(15, 28, 28, 0.08);
+  --shadow-lg: 0 20px 50px -15px rgba(15, 28, 28, 0.22);
+  --f-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0A1212;
+  --surface: #111D1D;
+  --surface-2: #172727;
+  --line: #213434;
+  --line-2: #2C4444;
+  --fg: #E6F0EF;
+  --muted: #9AB0AD;
+  --faint: #6D8481;
+  --primary-soft: #133838;
+  --gold: #E2B35A;
+  --gold-soft: #2D2414;
+  --ok: #4ADE80;
+  --ok-soft: #0F2E1B;
+  --warn: #FBBF24;
+  --warn-soft: #33250B;
+  --bad: #F87171;
+  --bad-soft: #3B1515;
+  --info: #60A5FA;
+  --info-soft: #142847;
+  --side: #070E0E;
+  --side-2: #111E1E;
+  --side-line: #182929;
+  --shadow: 0 2px 6px rgba(0,0,0,0.35), 0 10px 24px -10px rgba(0,0,0,0.5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--f-display); margin: 0; letter-spacing: -0.015em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--primary); text-decoration: none; }
+svg.i { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--f-mono); font-size: 12px; }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* =========================================================
+   BUTTONS, BADGES, INPUTS
+   ========================================================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 36px; padding: 0 14px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface);
+  font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.btn.primary:hover { filter: brightness(0.92); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn.gold:hover { filter: brightness(0.92); }
+.btn.wa { background: #16A34A; border-color: #16A34A; color: #fff; }
+.btn.wa:hover { background: #15803D; }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+.btn.lg { height: 44px; font-size: 14px; border-radius: 10px; }
+.btn.block { width: 100%; }
+.btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 30%, var(--line)); }
+
+.icon-btn {
+  width: 36px; height: 36px; display: grid; place-items: center;
+  border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface);
+  cursor: pointer; color: var(--muted); flex: none; transition: all 0.15s;
+}
+.icon-btn:hover { color: var(--fg); background: var(--surface-2); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+  white-space: nowrap; background: var(--surface-2); color: var(--muted);
+}
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.info { background: var(--info-soft); color: var(--info); }
+.pill.gold { background: var(--gold-soft); color: var(--gold); }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap;
+}
+.tag.teal { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.tag.gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+.tag.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.tag.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+
+.av {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11.5px; font-weight: 700; background: var(--primary-soft); color: var(--primary); flex: none;
+}
+.av.lg { width: 48px; height: 48px; font-size: 15px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--fg); }
+.fin {
+  height: 40px; border: 1px solid var(--line-2); border-radius: 9px;
+  background: var(--surface); padding: 0 12px; width: 100%; outline: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+textarea.fin { height: auto; min-height: 84px; padding: 10px 12px; resize: vertical; }
+.fin:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+select.fin, select.sel {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat; padding-right: 32px; cursor: pointer;
+}
+select.sel { height: 36px; border: 1px solid var(--line-2); border-radius: 9px; background-color: var(--surface); padding-left: 12px; font-size: 13px; }
+
+/* =========================================================
+   LOGIN SCREEN (SPLIT-SCREEN)
+   ========================================================= */
+.login { display: grid; grid-template-columns: 1.08fr 1fr; min-height: 100vh; }
+.login-hero {
+  position: relative; overflow: hidden; background: #0B1919; color: #ECF4F3;
+  padding: 44px 48px; display: flex; flex-direction: column; gap: 28px;
+}
+.login-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(620px 420px at 0% 0%, rgba(13, 110, 110, 0.45), transparent 70%),
+              radial-gradient(500px 380px at 100% 100%, rgba(184, 134, 45, 0.25), transparent 70%);
+}
+.login-hero > * { position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand .logo {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(145deg, var(--primary), #084949);
+  display: grid; place-items: center; color: #fff; font-weight: 800; font-family: var(--f-display); font-size: 16px;
+  box-shadow: 0 6px 18px -6px rgba(13, 110, 110, 0.7);
+}
+.brand b { font-family: var(--f-display); font-size: 16px; display: block; line-height: 1.15; }
+.brand small { font-size: 12px; opacity: 0.75; }
+.hero-mid { margin: auto 0; max-width: 520px; display: flex; flex-direction: column; gap: 18px; }
+.chip-gold {
+  align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 99px;
+  border: 1px solid rgba(226, 179, 90, 0.5); color: #F2CB7E; background: rgba(226, 179, 90, 0.1);
+}
+.hero-mid h1 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; font-weight: 700; }
+.hero-mid h1 em { font-style: normal; color: #F2CB7E; }
+.hero-mid p { margin: 0; color: #B4C7C4; font-size: 15px; }
+.feats { display: grid; gap: 14px; margin-top: 6px; }
+.feat { display: flex; gap: 13px; align-items: flex-start; }
+.feat .fi {
+  width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1); display: grid; place-items: center; color: #6ED6CE; flex: none;
+}
+.feat b { display: block; font-size: 14.5px; }
+.feat span { color: #9DB3B0; font-size: 13px; }
+.login-right {
+  display: flex; align-items: center; justify-content: center; padding: 36px 24px; background: var(--bg);
+}
+.login-box { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; }
+.demo-list {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow);
+}
+.demo-acc {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 12px; border-radius: 10px; border: 1px solid transparent;
+  background: var(--surface-2); cursor: pointer; text-align: left; width: 100%; transition: all 0.15s;
+}
+.demo-acc:hover { border-color: var(--primary); background: var(--primary-soft); }
+.demo-acc b { display: block; font-size: 13.5px; color: var(--fg); }
+.demo-acc small { font-size: 12px; color: var(--muted); }
+
+/* =========================================================
+   APP SHELL (SIDEBAR + TOPBAR + MAIN VIEW)
+   ========================================================= */
+.shell { display: grid; grid-template-columns: 248px 1fr; height: 100vh; overflow: hidden; }
+.side {
+  background: var(--side); color: var(--side-fg); display: flex; flex-direction: column;
+  border-right: 1px solid var(--side-line); min-height: 0;
+}
+.side .brand { padding: 16px; border-bottom: 1px solid var(--side-line); }
+.side .brand b { color: #fff; font-size: 14.5px; }
+.side .brand small { color: var(--side-muted); }
+.side .brand .logo { width: 34px; height: 34px; font-size: 14px; border-radius: 9px; }
+.nav { flex: 1; overflow-y: auto; padding: 10px; }
+.nav-g {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--side-muted); padding: 14px 10px 6px;
+}
+.nav a {
+  display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 9px;
+  color: var(--side-fg); font-size: 13.5px; font-weight: 500; margin-bottom: 2px; transition: all 0.12s;
+}
+.nav a:hover { background: var(--side-2); color: #fff; }
+.nav a.on { background: var(--primary); color: #fff; font-weight: 600; box-shadow: 0 4px 12px -4px rgba(13,110,110,0.6); }
+.nav a .cnt {
+  margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 99px;
+  background: rgba(255,255,255,0.12); color: #E2ECEB;
+}
+.nav a .new-b {
+  margin-left: auto; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+  background: var(--gold); color: #fff; letter-spacing: 0.04em;
+}
+.org-foot {
+  padding: 12px 14px; border-top: 1px solid var(--side-line); display: flex; align-items: center; gap: 10px;
+}
+.org-foot b { color: #fff; font-size: 12.5px; display: block; }
+.org-foot small { color: var(--side-muted); font-size: 11px; }
+
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+.top {
+  height: 60px; display: flex; align-items: center; gap: 10px; padding: 0 20px;
+  background: var(--surface); border-bottom: 1px solid var(--line); flex: none;
+}
+.ham { display: none; }
+.top-search {
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+  border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--muted); width: min(320px, 34vw); cursor: pointer; font-size: 13px;
+}
+.top-r { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.me-btn {
+  display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px;
+  border-radius: 99px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13px;
+}
+.me-btn:hover { background: var(--surface-2); }
+
+.view { flex: 1; overflow-y: auto; min-height: 0; }
+.page { max-width: 1260px; margin: 0 auto; padding: 24px 24px 56px; display: flex; flex-direction: column; gap: 20px; animation: fadein 0.2s ease; }
+@keyframes fadein { from { opacity: 0.5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* =========================================================
+   PAGE HEADERS, CARDS, GRIDS, TABLES
+   ========================================================= */
+.ph { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.ph h1 { font-size: 24px; font-weight: 700; }
+.ph p { margin: 3px 0 0; color: var(--muted); font-size: 13.5px; }
+.ph-r { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 0; }
+.card-h h3 { font-size: 15px; font-weight: 700; }
+.card-h p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.card-b { padding: 16px 18px 18px; }
+
+.sla-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; border-radius: 12px;
+  background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 28%, var(--line));
+}
+.sla-banner .left { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.sla-banner svg { color: var(--bad); }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.kpi { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.kpi .kl { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+.kpi .kl span { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--primary-soft); color: var(--primary); }
+.kpi .kv { font-family: var(--f-display); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .kd { font-size: 12px; font-weight: 600; color: var(--ok); }
+
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; }
+.grid2e { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+.toolbar { display: flex; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
+.search-in {
+  flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); color: var(--faint);
+}
+.search-in input { border: 0; outline: 0; background: transparent; flex: 1; min-width: 0; color: var(--fg); font-size: 13px; }
+
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint);
+  font-weight: 700; text-align: left; padding: 11px 16px; background: var(--surface-2); white-space: nowrap;
+}
+td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: color-mix(in srgb, var(--primary-soft) 45%, transparent); }
+td .sub { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+.who { display: flex; align-items: center; gap: 10px; }
+
+.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); gap: 2px; }
+.seg button {
+  border: 0; background: transparent; height: 30px; padding: 0 12px; border-radius: 7px;
+  font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.seg button.on { background: var(--surface); color: var(--fg); box-shadow: var(--shadow); }
+
+.score { display: inline-flex; align-items: center; gap: 7px; }
+.score .bar { width: 48px; height: 6px; border-radius: 9px; background: var(--surface-2); overflow: hidden; }
+.score .bar i { display: block; height: 100%; border-radius: 9px; }
+
+.hb { display: flex; flex-direction: column; gap: 12px; }
+.hb-r { display: grid; grid-template-columns: 106px 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; }
+.hb-r .t { height: 10px; border-radius: 9px; background: var(--surface-2); overflow: hidden; }
+.hb-r .t i { display: block; height: 100%; border-radius: 9px; }
+.hb-r .v { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+
+.list { display: flex; flex-direction: column; }
+.li { display: flex; align-items: center; gap: 11px; padding: 10px 0; border-top: 1px solid var(--line); }
+.li:first-child { border-top: 0; padding-top: 2px; }
+.li .grow { flex: 1; min-width: 0; }
+.li .grow b { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.li .grow span { font-size: 12px; color: var(--muted); }
+.date-badge {
+  width: 44px; border-radius: 9px; border: 1px solid var(--line); text-align: center; overflow: hidden; flex: none;
+}
+.date-badge small { display: block; background: var(--primary); color: #fff; font-size: 9.5px; font-weight: 700; padding: 1px 0; text-transform: uppercase; }
+.date-badge b { display: block; font-family: var(--f-display); font-size: 16px; padding: 2px 0; }
+
+/* =========================================================
+   PROPERTY CARDS & PHOTOGRAPHY
+   ========================================================= */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 16px; }
+.pc { overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; display: flex; flex-direction: column; }
+.pc:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.p-img {
+  position: relative; height: 168px; overflow: hidden;
+  background: linear-gradient(135deg, #0D6E6E, #1D3B3B 60%, #B8862D);
+}
+.p-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.pc:hover .p-img img { transform: scale(1.04); }
+.p-img .badges { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 6px; z-index: 2; }
+.p-img .b-light { background: rgba(255,255,255,0.94); color: #111F1E; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.p-img .b-gold { background: var(--gold); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+.p-img .match-b { position: absolute; bottom: 10px; right: 10px; background: rgba(15, 28, 28, 0.85); color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.pc-b { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.pc-b .price { font-family: var(--f-display); font-size: 18px; font-weight: 700; color: var(--primary); }
+.pc-b .meta { font-size: 12.5px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* =========================================================
+   KANBAN PIPELINE
+   ========================================================= */
+.kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(248px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 10px; }
+.kcol {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px;
+  padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 420px; transition: background 0.15s;
+}
+.kcol.over { background: var(--primary-soft); border-color: var(--primary); }
+.kcol-h { display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 8px; }
+.kcol-h b { font-size: 13px; display: flex; align-items: center; gap: 7px; }
+.kcol-h b i { width: 8px; height: 8px; border-radius: 50%; }
+.kcol-h span { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.kc {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; cursor: grab; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.kc:active { cursor: grabbing; }
+.kc.drag { opacity: 0.4; }
+.kc .r { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+
+/* =========================================================
+   DRAWER, MODAL, TOAST, SWITCHES
+   ========================================================= */
+.scrim { position: fixed; inset: 0; background: rgba(10, 20, 20, 0.48); z-index: 60; backdrop-filter: blur(2px); }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%);
+  background: var(--surface); z-index: 61; display: flex; flex-direction: column;
+  box-shadow: -16px 0 48px rgba(0,0,0,0.25); animation: slideIn 0.2s ease;
+}
+@keyframes slideIn { from { transform: translateX(36px); opacity: 0.4; } }
+.modal {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(540px, calc(100% - 28px)); max-height: calc(100vh - 40px);
+  background: var(--surface); z-index: 61; border-radius: 16px; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+.dr-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.dr-b { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 18px; }
+.dr-f { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fgrid .full { grid-column: 1 / -1; }
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.kv div small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); font-weight: 700; }
+.kv div b { font-size: 13.5px; }
+.dr-sec h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); margin-bottom: 8px; }
+.factor { display: grid; grid-template-columns: 1fr 120px 30px; gap: 10px; align-items: center; font-size: 12.5px; padding: 4px 0; }
+.factor .t { height: 6px; border-radius: 9px; background: var(--surface-2); overflow: hidden; }
+.factor .t i { display: block; height: 100%; background: var(--primary); }
+.timeline { display: flex; flex-direction: column; gap: 10px; border-left: 2px solid var(--line); margin-left: 6px; padding-left: 16px; font-size: 13px; }
+.timeline div { position: relative; }
+.timeline div::before { content: ""; position: absolute; left: -22px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); }
+.timeline small { display: block; color: var(--faint); font-size: 11.5px; }
+
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 0; border-top: 1px solid var(--line);
+}
+.switch-row:first-child { border-top: 0; padding-top: 4px; }
+.sw { position: relative; width: 44px; height: 24px; flex: none; }
+.sw input { opacity: 0; width: 0; height: 0; }
+.sw span {
+  position: absolute; inset: 0; background: var(--line-2); border-radius: 99px; cursor: pointer; transition: 0.2s;
+}
+.sw span::before {
+  content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+  background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.sw input:checked + span { background: var(--primary); }
+.sw input:checked + span::before { transform: translateX(20px); }
+
+.ss-hero {
+  border-radius: 16px; padding: 24px; color: #fff;
+  background: linear-gradient(135deg, #0A3E3E, var(--primary) 60%, #1F4E4A);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.ss-row { display: flex; gap: 10px; }
+.ss-row .inp-w { flex: 1; display: flex; align-items: center; gap: 10px; background: #fff; color: #111F1E; border-radius: 10px; padding: 0 14px; height: 46px; }
+.ss-row .inp-w input { border: 0; outline: 0; width: 100%; background: transparent; color: #111F1E; font-size: 14px; }
+.ss-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.ss-chips button {
+  border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff;
+  border-radius: 99px; padding: 5px 12px; font-size: 12px; cursor: pointer;
+}
+.ss-chips button:hover { background: rgba(255,255,255,0.22); }
+
+.calc-row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 13.5px; }
+.calc-row:first-child { border-top: 0; }
+.calc-big { font-family: var(--f-display); font-size: 28px; font-weight: 700; }
+input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.toast {
+  display: flex; align-items: center; gap: 9px; background: #0F1C1C; color: #fff;
+  padding: 11px 15px; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg);
+}
+.toast svg { color: #4ADE80; }
+.toast.warn svg { color: #FBBF24; }
+
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.swatch.on { border-color: var(--fg); transform: scale(1.1); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2, .grid3, .grid2e { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; }
+  .login-hero { padding: 28px 24px; }
+  .shell { grid-template-columns: 1fr; }
+  .side { position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 70; transform: translateX(-100%); transition: transform 0.22s ease; }
+  .side.open { transform: none; box-shadow: 20px 0 50px rgba(0,0,0,0.4); }
+  .ham { display: grid; }
+  .top-search { display: none; }
+  .hide-sm { display: none !important; }
+}
+@media (max-width: 560px) {
+  .kpis, .fgrid, .kv { grid-template-columns: 1fr; }
+  .page { padding: 16px 14px 48px; }
+  .ss-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* =========================================================
+   UTILITIES & INDIAN CURRENCY FORMATTERS
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const initials = n => String(n).split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+function fmtINR(n) {
+  const v = Math.round(Number(n) || 0);
+  return '₹' + v.toLocaleString('en-IN');
+}
+function fmtShortINR(n) {
+  const v = Number(n) || 0;
+  if (v >= 1e7) return '₹' + (v / 1e7).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1') + ' Cr';
+  if (v >= 1e5) return '₹' + (v / 1e5).toFixed(1).replace(/\.0$/, '') + ' L';
+  if (v >= 1e3) return '₹' + Math.round(v / 1e3) + 'K';
+  return '₹' + Math.round(v);
+}
+function maskPhone(phone) {
+  if (!S.security.maskPhones || S.user?.role !== 'Sales Executive') return phone;
+  return phone.replace(/(\+91\s?\d{2})\d{4}(\d{4})/, '$1XXXX$2');
+}
+function copyText(text, label = 'Copied to clipboard') {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); toast(label); } catch { toast('Could not copy', 'warn'); }
+  ta.remove();
+}
+function openWhatsApp(phone, msg) {
+  const clean = phone.replace(/[^\d]/g, '');
+  window.open(`https://wa.me/${clean}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+}
+function toast(msg, kind = '') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.innerHTML = ic(kind === 'warn' ? 'alert' : 'check') + `<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 260); }, 2800);
+}
+
+/* =========================================================
+   ICONS (CLEAN INLINE SVG)
+   ========================================================= */
+const IC = {
+  dashboard: '<rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.2c2.2.6 3.5 2.8 3.5 5.8"/>',
+  kanban: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/>',
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  wallet: '<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  wa: '<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 01-1.8-1.8l.8-1-1-2z"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  alert: '<path d="M12 3.5L22 20H2z"/><path d="M12 10v4M12 17v.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+  moon: '<path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15" cy="10" r="1"/>',
+  logout: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/>',
+  pin: '<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+  download: '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
+  star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
+
+/* =========================================================
+   STATE & PERSISTED BRAND / SECURITY CONFIG
+   ========================================================= */
+const S = {
+  user: null,
+  theme: store.get('romin-theme', 'light'),
+  brand: store.get('romin-brand', {
+    name: 'Romin PropCRM',
+    branch: 'SG Highway, Ahmedabad',
+    color: '#0D6E6E'
+  }),
+  security: store.get('romin-sec', {
+    maskPhones: true,
+    lockExport: true,
+    autoReassign: true
+  }),
+  propView: 'cards',
+  calcPrice: 12500000,
+  visitTab: 'upcoming',
+  smartQuery: ''
+};
+
+function applyThemeAndBrand() {
+  document.documentElement.setAttribute('data-theme', S.theme);
+  document.documentElement.style.setProperty('--primary', S.brand.color);
+  document.title = `${S.brand.name} · Ahmedabad Real Estate OS`;
+}
+applyThemeAndBrand();
+
+/* =========================================================
+   REALISTIC AHMEDABAD SEED DATA
+   ========================================================= */
+const ACCOUNTS = [
+  { name: 'Romin Patel', email: 'owner@rominpropcrm.in', role: 'Agency Owner / Admin', scope: 'Full Access + Anti-Theft', desc: 'Everything, Security & Payouts' },
+  { name: 'Dhaval Shah', email: 'manager@rominpropcrm.in', role: 'Sales Manager', scope: 'Team Pipeline & SLA', desc: 'Team targets, SLA & approvals' },
+  { name: 'Neha Desai', email: 'neha@rominpropcrm.in', role: 'Sales Executive', scope: 'Own Leads (Phone Masked)', desc: 'Own leads & site visits' },
+  { name: 'Karan Mehta', email: 'accounts@rominpropcrm.in', role: 'Accounts / Finance', scope: 'Brokerage & Payouts', desc: 'Invoices & commission splits' }
+];
+
+const AGENTS = [
+  { name: 'Neha Desai', target: 45000000, achieved: 38500000, deals: 4, comm: 420000 },
+  { name: 'Jaydeep Solanki', target: 40000000, achieved: 34000000, deals: 3, comm: 365000 },
+  { name: 'Priyanka Joshi', target: 35000000, achieved: 29500000, deals: 3, comm: 310000 },
+  { name: 'Harshil Trivedi', target: 30000000, achieved: 21000000, deals: 2, comm: 225000 }
+];
+
+const PHOTOS = [
+  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80'
+];
+
+const DB = {
+  properties: [
+    { id: 'P-101', project: 'Shivalik Skyview', area: 'Sindhu Bhavan Road', bhk: '4 BHK', type: 'Apartment', sqft: 3450, price: 32500000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00142', img: PHOTOS[0], builder: 'Shivalik Group', facing: 'East · Garden' },
+    { id: 'P-102', project: 'Goyal Orchid Legacy', area: 'Shela', bhk: '3 BHK', type: 'Apartment', sqft: 1980, price: 11200000, status: 'Under Construction', rera: 'PR/GJ/AHMEDABAD/00891', img: PHOTOS[1], builder: 'Goyal & Co', facing: 'North · Club' },
+    { id: 'P-103', project: 'Adani Shantigram Waterlily', area: 'SG Highway', bhk: '4 BHK', type: 'Apartment', sqft: 3120, price: 24500000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00319', img: PHOTOS[2], builder: 'Adani Realty', facing: 'Golf Course' },
+    { id: 'P-104', project: 'Sobha Dream Heights', area: 'GIFT City', bhk: '2 BHK', type: 'Apartment', sqft: 1360, price: 11800000, status: 'Under Construction', rera: 'PR/GJ/GANDHINAGAR/00512', img: PHOTOS[4], builder: 'Sobha Limited', facing: 'Riverfront' },
+    { id: 'P-105', project: 'Sun South Winds', area: 'South Bopal', bhk: '3 BHK', type: 'Apartment', sqft: 1840, price: 9600000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00644', img: PHOTOS[3], builder: 'Sun Builders', facing: 'Park View' },
+    { id: 'P-106', project: 'Bakeri Serenity', area: 'Science City', bhk: '3 BHK', type: 'Apartment', sqft: 2150, price: 13800000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00721', img: PHOTOS[6], builder: 'Bakeri Group', facing: 'East · Road' },
+    { id: 'P-107', project: 'Ambli Luxury Villas', area: 'Ambli', bhk: '5 BHK', type: 'Villa', sqft: 6200, price: 78000000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00109', img: PHOTOS[5], builder: 'B Safal', facing: 'Private Lawn' },
+    { id: 'P-108', project: 'Mondeal Heights', area: 'SG Highway', bhk: 'Commercial', type: 'Commercial', sqft: 1650, price: 15500000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00208', img: PHOTOS[7], builder: 'HN Safal', facing: 'Main Highway' },
+    { id: 'P-109', project: 'Shivalik Curv', area: 'GIFT City', bhk: 'Commercial', type: 'Commercial', sqft: 1200, price: 14200000, status: 'Under Construction', rera: 'PR/GJ/GANDHINAGAR/00940', img: PHOTOS[7], builder: 'Shivalik Group', facing: 'IFSC Tower' },
+    { id: 'P-110', project: 'Goyal Orchid Greenfield', area: 'South Bopal', bhk: '3 BHK', type: 'Apartment', sqft: 1750, price: 8900000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00455', img: PHOTOS[1], builder: 'Goyal & Co', facing: 'Corner Unit' },
+    { id: 'P-111', project: 'Shela One Residences', area: 'Shela', bhk: '2 BHK', type: 'Apartment', sqft: 1240, price: 6400000, status: 'Under Construction', rera: 'PR/GJ/AHMEDABAD/00988', img: PHOTOS[4], builder: 'Sheetal Infra', facing: 'Pool View' },
+    { id: 'P-112', project: 'Bodakdev Imperial', area: 'Bodakdev', bhk: '4 BHK', type: 'Apartment', sqft: 3800, price: 36500000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00377', img: PHOTOS[0], builder: 'True Value', facing: 'East · Open' },
+    { id: 'P-113', project: 'Prahlad Nagar Corporate Park', area: 'Prahlad Nagar', bhk: 'Commercial', type: 'Commercial', sqft: 2200, price: 19500000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00501', img: PHOTOS[7], builder: 'Venus Infra', facing: '100ft Road' },
+    { id: 'P-114', project: 'Vaishnodevi Crest', area: 'Vaishnodevi Circle', bhk: '3 BHK', type: 'Apartment', sqft: 1920, price: 9800000, status: 'Under Construction', rera: 'PR/GJ/AHMEDABAD/01024', img: PHOTOS[3], builder: 'Ratnaakar', facing: 'Ring Road' },
+    { id: 'P-115', project: 'Adani Aster Neo', area: 'SG Highway', bhk: '2 BHK', type: 'Apartment', sqft: 1180, price: 7200000, status: 'Under Construction', rera: 'PR/GJ/AHMEDABAD/00811', img: PHOTOS[2], builder: 'Adani Realty', facing: 'Township Park' },
+    { id: 'P-116', project: 'Sun Atmosphere', area: 'Shela', bhk: '3 BHK', type: 'Apartment', sqft: 2050, price: 10800000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00612', img: PHOTOS[6], builder: 'Sun Builders', facing: 'Clubhouse' },
+    { id: 'P-117', project: 'SBR Sky Villas', area: 'Sindhu Bhavan Road', bhk: '5 BHK', type: 'Villa', sqft: 5400, price: 59000000, status: 'Under Construction', rera: 'PR/GJ/AHMEDABAD/01102', img: PHOTOS[5], builder: 'Synthesis', facing: 'Terrace Pool' },
+    { id: 'P-118', project: 'GIFT City Regalia', area: 'GIFT City', bhk: '3 BHK', type: 'Apartment', sqft: 2100, price: 14800000, status: 'Under Construction', rera: 'PR/GJ/GANDHINAGAR/00789', img: PHOTOS[4], builder: 'Savvy Infra', facing: 'Sabarmati View' },
+    { id: 'P-119', project: 'Science City Meadows', area: 'Science City', bhk: '4 BHK', type: 'Apartment', sqft: 2950, price: 21500000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00682', img: PHOTOS[0], builder: 'A Shridhar', facing: 'East · Garden' },
+    { id: 'P-120', project: 'South Bopal Greens', area: 'South Bopal', bhk: '2 BHK', type: 'Apartment', sqft: 1290, price: 6800000, status: 'Ready to Move', rera: 'PR/GJ/AHMEDABAD/00419', img: PHOTOS[1], builder: 'Sankalp Group', facing: 'Main Gate' }
+  ],
+  leads: [
+    { id: 'LD-401', name: 'Aakash Patel', phone: '+91 98250 44120', source: '99acres', area: 'Sindhu Bhavan Road', bhk: '4 BHK', budget: 32000000, status: 'New', agent: 'Neha Desai', score: 92, slaMins: 8, notes: 'Cash + Loan mix, wants possession in 2 months.', created: 'Today, 10:55 AM' },
+    { id: 'LD-402', name: 'Meera & Rohan Parikh', phone: '+91 98980 71234', source: 'Meta Ads', area: 'South Bopal', bhk: '3 BHK', budget: 10500000, status: 'New', agent: 'Neha Desai', score: 86, slaMins: -4, notes: 'Looking for ready-to-move near DPS Bopal.', created: 'Today, 10:32 AM' },
+    { id: 'LD-403', name: 'Siddharth Mehta', phone: '+91 99099 18450', source: 'MagicBricks', area: 'GIFT City', bhk: '3 BHK', budget: 15000000, status: 'Site Visit Planned', agent: 'Jaydeep Solanki', score: 89, slaMins: null, notes: 'NRI investor from UK, visiting Ahmedabad this weekend.', created: 'Yesterday' },
+    { id: 'LD-404', name: 'Dr. Kavita Shah', phone: '+91 98240 65219', source: 'Referral', area: 'Ambli', bhk: '5 BHK', budget: 75000000, status: 'Negotiation', agent: 'Neha Desai', score: 95, slaMins: null, notes: 'Shortlisted Ambli Luxury Villas, discussing token.', created: '2 days ago' },
+    { id: 'LD-405', name: 'Vivek Joshi', phone: '+91 97250 33811', source: 'Housing.com', area: 'Shela', bhk: '3 BHK', budget: 11500000, status: 'Contacted', agent: 'Priyanka Joshi', score: 74, slaMins: null, notes: 'Comparing Goyal Orchid Legacy and Sun Atmosphere.', created: '2 days ago' },
+    { id: 'LD-406', name: 'Nikhil Chaudhary', phone: '+91 98795 22901', source: 'WhatsApp', area: 'SG Highway', bhk: 'Commercial', budget: 16000000, status: 'New', agent: 'Harshil Trivedi', score: 84, slaMins: 12, notes: 'Needs 1500+ sq.ft. office space on SG Highway.', created: 'Today, 11:02 AM' },
+    { id: 'LD-407', name: 'Pooja & Kunal Vyas', phone: '+91 99251 88412', source: '99acres', area: 'Science City', bhk: '3 BHK', budget: 14000000, status: 'Site Visit Done', agent: 'Neha Desai', score: 81, slaMins: null, notes: 'Liked Bakeri Serenity, checking loan eligibility.', created: '3 days ago' },
+    { id: 'LD-408', name: 'Rajeshwar Thakkar', phone: '+91 98252 10944', source: 'Meta Ads', area: 'Bodakdev', bhk: '4 BHK', budget: 35000000, status: 'New', agent: 'Jaydeep Solanki', score: 88, slaMins: -9, notes: 'Wants east-facing unit only.', created: 'Today, 10:18 AM' },
+    { id: 'LD-409', name: 'Anjali Bhatt', phone: '+91 98982 55019', source: 'MagicBricks', area: 'South Bopal', bhk: '2 BHK', budget: 7000000, status: 'Contacted', agent: 'Priyanka Joshi', score: 68, slaMins: null, notes: 'First-time buyer, needs 80% home loan.', created: '4 days ago' },
+    { id: 'LD-410', name: 'Hitesh Patel', phone: '+91 98245 77300', source: 'WhatsApp', area: 'Vaishnodevi Circle', bhk: '3 BHK', budget: 9800000, status: 'Booked', agent: 'Harshil Trivedi', score: 97, slaMins: null, notes: 'Token ₹5L paid for Vaishnodevi Crest.', created: '6 days ago' },
+    { id: 'LD-411', name: 'Sonalben Dave', phone: '+91 99790 61288', source: 'Referral', area: 'Prahlad Nagar', bhk: 'Commercial', budget: 20000000, status: 'Site Visit Planned', agent: 'Neha Desai', score: 79, slaMins: null, notes: 'Looking for pre-leased showroom/office.', created: '3 days ago' },
+    { id: 'LD-412', name: 'Manish Agarwal', phone: '+91 98250 90312', source: '99acres', area: 'GIFT City', bhk: '2 BHK', budget: 12000000, status: 'New', agent: 'Priyanka Joshi', score: 82, slaMins: -2, notes: 'Investment purpose, asked for Sobha brochure.', created: 'Today, 10:40 AM' }
+  ],
+  deals: [
+    { id: 'DL-1', leadId: 'LD-401', client: 'Aakash Patel', project: 'Shivalik Skyview (4 BHK)', area: 'SBR', value: 32500000, stage: 'New Enquiry', agent: 'Neha Desai' },
+    { id: 'DL-2', leadId: 'LD-406', client: 'Nikhil Chaudhary', project: 'Mondeal Heights (Office)', area: 'SG Highway', value: 15500000, stage: 'New Enquiry', agent: 'Harshil Trivedi' },
+    { id: 'DL-3', leadId: 'LD-405', client: 'Vivek Joshi', project: 'Goyal Orchid Legacy (3 BHK)', area: 'Shela', value: 11200000, stage: 'Contacted', agent: 'Priyanka Joshi' },
+    { id: 'DL-4', leadId: 'LD-409', client: 'Anjali Bhatt', project: 'South Bopal Greens (2 BHK)', area: 'South Bopal', value: 6800000, stage: 'Contacted', agent: 'Priyanka Joshi' },
+    { id: 'DL-5', leadId: 'LD-403', client: 'Siddharth Mehta', project: 'GIFT City Regalia (3 BHK)', area: 'GIFT City', value: 14800000, stage: 'Site Visit Planned', agent: 'Jaydeep Solanki' },
+    { id: 'DL-6', leadId: 'LD-411', client: 'Sonalben Dave', project: 'Prahlad Nagar Corp Park', area: 'Prahlad Nagar', value: 19500000, stage: 'Site Visit Planned', agent: 'Neha Desai' },
+    { id: 'DL-7', leadId: 'LD-407', client: 'Pooja & Kunal Vyas', project: 'Bakeri Serenity (3 BHK)', area: 'Science City', value: 13800000, stage: 'Site Visit Done', agent: 'Neha Desai' },
+    { id: 'DL-8', leadId: 'LD-404', client: 'Dr. Kavita Shah', project: 'Ambli Luxury Villas (5 BHK)', area: 'Ambli', value: 78000000, stage: 'Negotiation / Token', agent: 'Neha Desai' },
+    { id: 'DL-9', leadId: 'LD-410', client: 'Hitesh Patel', project: 'Vaishnodevi Crest (3 BHK)', area: 'Vaishnodevi', value: 9800000, stage: 'Booking Closed', agent: 'Harshil Trivedi' }
+  ],
+  visits: [
+    { id: 'SV-201', client: 'Siddharth Mehta', phone: '+91 99099 18450', project: 'GIFT City Regalia', area: 'GIFT City', date: '2026-12-19', time: '11:00 AM', agent: 'Jaydeep Solanki', status: 'Upcoming', rating: 0, feedback: '' },
+    { id: 'SV-202', client: 'Sonalben Dave', phone: '+91 99790 61288', project: 'Prahlad Nagar Corporate Park', area: 'Prahlad Nagar', date: '2026-12-19', time: '04:30 PM', agent: 'Neha Desai', status: 'Upcoming', rating: 0, feedback: '' },
+    { id: 'SV-203', client: 'Aakash Patel', phone: '+91 98250 44120', project: 'Shivalik Skyview', area: 'Sindhu Bhavan Road', date: '2026-12-20', time: '10:30 AM', agent: 'Neha Desai', status: 'Upcoming', rating: 0, feedback: '' },
+    { id: 'SV-198', client: 'Pooja & Kunal Vyas', phone: '+91 99251 88412', project: 'Bakeri Serenity', area: 'Science City', date: '2026-12-16', time: '05:00 PM', agent: 'Neha Desai', status: 'Completed', rating: 5, feedback: 'Loved the layout and society amenities. Checking SBI home loan.' },
+    { id: 'SV-197', client: 'Dr. Kavita Shah', phone: '+91 98240 65219', project: 'Ambli Luxury Villas', area: 'Ambli', date: '2026-12-15', time: '11:30 AM', agent: 'Neha Desai', status: 'Completed', rating: 5, feedback: 'Family approved. Ready to negotiate final price & token.' }
+  ],
+  payouts: [
+    { id: 'INV-2601', party: 'Shivalik Group (Builder)', client: 'Maheshwari Family', project: 'Shivalik Skyview', dealValue: 31000000, rate: 2, brokerage: 620000, received: 620000, agent: 'Neha Desai', splitPct: 30, status: 'Received', date: '10 Dec 2026' },
+    { id: 'INV-2602', party: 'Adani Realty (Builder)', client: 'Prashant Jadeja', project: 'Adani Shantigram', dealValue: 24000000, rate: 2, brokerage: 480000, received: 240000, agent: 'Jaydeep Solanki', splitPct: 30, status: 'Partial', date: '12 Dec 2026' },
+    { id: 'INV-2603', party: 'Ratnaakar Group', client: 'Hitesh Patel', project: 'Vaishnodevi Crest', dealValue: 9800000, rate: 2, brokerage: 196000, received: 0, agent: 'Harshil Trivedi', splitPct: 25, status: 'Pending', date: '15 Dec 2026' },
+    { id: 'INV-2604', party: 'Sun Builders', client: 'Chirag Amin', project: 'Sun South Winds', dealValue: 9600000, rate: 1.5, brokerage: 144000, received: 144000, agent: 'Priyanka Joshi', splitPct: 30, status: 'Received', date: '04 Dec 2026' }
+  ]
+};
+
+const STAGES = [
+  { name: 'New Enquiry', color: '#64748B' },
+  { name: 'Contacted', color: '#2563EB' },
+  { name: 'Site Visit Planned', color: '#0D9488' },
+  { name: 'Site Visit Done', color: '#7C3AED' },
+  { name: 'Negotiation / Token', color: '#D97706' },
+  { name: 'Booking Closed', color: '#16A34A' }
+];
+
+const NAV = [
+  { g: 'Overview', items: [['dashboard', 'Dashboard', 'dashboard']] },
+  { g: 'Sales & CRM', items: [['leads', 'Leads & SLA', 'users', () => DB.leads.filter(l => l.status === 'New').length], ['pipeline', 'Deal Pipeline', 'kanban'], ['visits', 'Site Visits', 'calendar', () => DB.visits.filter(v => v.status === 'Upcoming').length]] },
+  { g: 'Inventory & Tools', items: [['properties', 'Properties', 'home'], ['smart-search', 'AI Smart Search', 'spark', 'NEW'], ['deal-desk', 'EMI & Stamp Duty', 'calc', 'NEW']] },
+  { g: 'Finance & Control', items: [['payouts', 'Brokerage & Payouts', 'wallet'], ['settings', 'Security & Brand', 'shield']] }
+];
+
+const ROLE_ALLOW = {
+  'Agency Owner / Admin': null,
+  'Sales Manager': r => r !== 'payouts',
+  'Sales Executive': r => !['payouts', 'settings'].includes(r),
+  'Accounts / Finance': r => ['dashboard', 'payouts', 'deal-desk', 'properties'].includes(r)
+};
+const canAccess = r => !ROLE_ALLOW[S.user?.role] || ROLE_ALLOW[S.user.role](r);
+const scopedLeads = () => S.user?.role === 'Sales Executive' ? DB.leads.filter(l => l.agent === S.user.name) : DB.leads;
+const scopedDeals = () => S.user?.role === 'Sales Executive' ? DB.deals.filter(d => d.agent === S.user.name) : DB.deals;
+
+/* =========================================================
+   DRAWER & MODAL HELPERS
+   ========================================================= */
+function closeLayer() { $$('.scrim,.drawer,.modal').forEach(e => e.remove()); }
+function openDrawer(head, body, foot = '') {
+  closeLayer();
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="scrim"></div>
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="dr-h"><div>${head}</div><button class="icon-btn" data-close>${ic('x')}</button></div>
+      <div class="dr-b">${body}</div>
+      ${foot ? `<div class="dr-f">${foot}</div>` : ''}
+    </aside>
+  `);
+  $('.scrim').onclick = closeLayer;
+  $('.drawer [data-close]').onclick = closeLayer;
+  return $('.drawer');
+}
+function openModal(title, body, foot = '') {
+  closeLayer();
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="scrim"></div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="dr-h"><h3 style="font-size:17px">${title}</h3><button class="icon-btn" data-close>${ic('x')}</button></div>
+      <div class="dr-b">${body}</div>
+      ${foot ? `<div class="dr-f" style="justify-content:flex-end">${foot}</div>` : ''}
+    </div>
+  `);
+  $('.scrim').onclick = closeLayer;
+  $('.modal [data-close]').onclick = closeLayer;
+  return $('.modal');
+}
+
+/* =========================================================
+   WHITE-LABEL BRAND CUSTOMIZER MODAL (KILLER PITCH FEATURE)
+   ========================================================= */
+function openBrandModal() {
+  const colors = ['#0D6E6E', '#1D4ED8', '#7C3AED', '#B45309', '#BE123C', '#15803D', '#0F172A'];
+  let picked = S.brand.color;
+  const m = openModal(
+    'White-Label Client Customizer',
+    `<p class="muted" style="margin:0;font-size:13px">Change the CRM brand name, branch and accent color in 5 seconds before any client demo.</p>
+     <div class="field"><label for="bn">Company / Brand Name</label><input class="fin" id="bn" value="${esc(S.brand.name)}" placeholder="e.g. Shivalik Realty CRM"></div>
+     <div class="field"><label for="bb">City / Branch Subtitle</label><input class="fin" id="bb" value="${esc(S.brand.branch)}" placeholder="e.g. Sindhu Bhavan Road, Ahmedabad"></div>
+     <div class="field"><label>Primary Accent Color</label>
+       <div class="swatches">${colors.map(c => `<button type="button" class="swatch ${c === picked ? 'on' : ''}" data-c="${c}" style="background:${c}"></button>`).join('')}</div>
+     </div>`,
+    `<button class="btn" id="br-reset">Reset Default</button><button class="btn primary" id="br-save">${ic('check')}Apply Brand</button>`
+  );
+  $$('.swatch', m).forEach(b => b.onclick = () => {
+    picked = b.dataset.c;
+    $$('.swatch', m).forEach(x => x.classList.toggle('on', x === b));
+  });
+  $('#br-reset', m).onclick = () => {
+    S.brand = { name: 'Romin PropCRM', branch: 'SG Highway, Ahmedabad', color: '#0D6E6E' };
+    store.set('romin-brand', S.brand);
+    applyThemeAndBrand();
+    closeLayer();
+    if (S.user) { renderShell(); route(); } else renderLogin();
+    toast('Brand reset to Romin PropCRM');
+  };
+  $('#br-save', m).onclick = () => {
+    S.brand = {
+      name: $('#bn', m).value.trim() || 'Romin PropCRM',
+      branch: $('#bb', m).value.trim() || 'SG Highway, Ahmedabad',
+      color: picked
+    };
+    store.set('romin-brand', S.brand);
+    applyThemeAndBrand();
+    closeLayer();
+    if (S.user) { renderShell(); route(); } else renderLogin();
+    toast(`Live branded for ${S.brand.name}`);
+  };
+}
+
+/* =========================================================
+   LOGIN SCREEN
+   ========================================================= */
+function renderLogin() {
+  $('#app').innerHTML = `
+  <div class="login">
+    <section class="login-hero">
+      <div class="brand">
+        <div class="logo">${initials(S.brand.name)}</div>
+        <div><b>${esc(S.brand.name)}</b><small>${esc(S.brand.branch)}</small></div>
+      </div>
+      <div class="hero-mid">
+        <span class="chip-gold">Built for Ahmedabad Real Estate · ₹ INR</span>
+        <h1>Close more property deals with <em>zero lead leakage.</em></h1>
+        <p>Capture 99acres, MagicBricks, Housing.com & Meta leads automatically, enforce 15-min call SLAs, mask client numbers, and send WhatsApp brochures in 1 click.</p>
+        <div class="feats">
+          <div class="feat"><span class="fi">${ic('shield')}</span><div><b>Owner Anti-Theft Protection</b><span>Mask phone numbers for agents & lock Excel exports so your database stays yours.</span></div></div>
+          <div class="feat"><span class="fi">${ic('wa')}</span><div><b>1-Click WhatsApp & Site Visits</b><span>Send English/Hinglish follow-ups, location pins and cost sheets directly from the CRM.</span></div></div>
+          <div class="feat"><span class="fi">${ic('calc')}</span><div><b>Gujarat EMI + Stamp Duty Desk</b><span>Instant 4.9% Stamp Duty, Female 0% Registration & GST calculation in front of buyers.</span></div></div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#7D9491">© 2026 ${esc(S.brand.name)} · White-Label Real Estate OS</div>
+    </section>
+    <section class="login-right">
+      <div class="login-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><h2 style="font-size:24px">Welcome back</h2><p class="muted" style="margin:3px 0 0;font-size:13.5px">Select any demo role below for instant 1-click access.</p></div>
+          <button class="btn sm" id="login-brand">${ic('palette')}Brand</button>
+        </div>
+        <div class="demo-list">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px"><b style="font-size:13px">1-Click Demo Accounts</b><span class="tag teal">Ahmedabad Data</span></div>
+          ${ACCOUNTS.map((a, i) => `
+            <button class="demo-acc" data-idx="${i}">
+              <div><b>${esc(a.role)}</b><small>${esc(a.name)} · ${esc(a.desc)}</small></div>
+              <span class="tag">${esc(a.scope.split(' ')[0])}</span>
+            </button>
+          `).join('')}
+        </div>
+        <p class="faint" style="font-size:12px;text-align:center;margin:0">Tip: Click <b>Brand</b> above to switch the CRM to your client's company name before pitching.</p>
+      </div>
+    </section>
+  </div>`;
+  $$('.demo-acc').forEach(b => b.onclick = () => {
+    S.user = ACCOUNTS[+b.dataset.idx];
+    renderShell();
+    go('dashboard', true);
+    toast(`Signed in as ${S.user.name} (${S.user.role})`);
+  });
+  $('#login-brand').onclick = openBrandModal;
+}
+
+/* =========================================================
+   APP SHELL
+   ========================================================= */
+function renderShell() {
+  $('#app').innerHTML = `
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="brand">
+        <div class="logo">${initials(S.brand.name)}</div>
+        <div style="min-width:0"><b style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(S.brand.name)}</b><small>${esc(S.brand.branch)}</small></div>
+      </div>
+      <nav class="nav" id="nav">
+        ${NAV.map(g => {
+          const items = g.items.filter(i => canAccess(i[0]));
+          if (!items.length) return '';
+          return `<div class="nav-g">${g.g}</div>` + items.map(([r, l, icon, badge]) => {
+            const b = typeof badge === 'function' ? `<span class="cnt">${badge()}</span>` : badge === 'NEW' ? `<span class="new-b">NEW</span>` : '';
+            return `<a href="#${r}" data-r="${r}">${ic(icon)}<span>${l}</span>${b}</a>`;
+          }).join('');
+        }).join('')}
+      </nav>
+      <div class="org-foot">
+        <span class="av" style="background:#1B3636;color:#F2CB7E">${initials(S.user.name)}</span>
+        <div style="min-width:0;flex:1"><b>${esc(S.user.name)}</b><small>${esc(S.user.role)}</small></div>
+        <button class="icon-btn" id="out-btn" title="Switch Role / Sign Out" style="background:transparent;border-color:var(--side-line);color:var(--side-fg)">${ic('logout')}</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <button class="icon-btn ham" id="ham">${ic('menu')}</button>
+        <button class="top-search" id="top-ai">${ic('search')}<span>AI Search: "3 BHK South Bopal under 1.2 Cr"…</span></button>
+        <div class="top-r">
+          <button class="btn sm gold" id="top-brand">${ic('palette')}<span class="hide-sm">Customize Brand</span></button>
+          <button class="icon-btn" id="theme-btn" title="Toggle Light/Dark">${ic(S.theme === 'dark' ? 'sun' : 'moon')}</button>
+          <button class="me-btn" id="switch-role"><span class="av" style="width:26px;height:26px;font-size:10.5px">${initials(S.user.name)}</span><span class="hide-sm">${esc(S.user.role.split(' ')[0])}</span></button>
+        </div>
+      </header>
+      <div class="view" id="view"></div>
+    </div>
+  </div>`;
+
+  $('#ham').onclick = () => $('#side').classList.toggle('open');
+  $('#nav').onclick = () => $('#side').classList.remove('open');
+  $('#top-ai').onclick = () => go('smart-search');
+  $('#top-brand').onclick = openBrandModal;
+  $('#theme-btn').onclick = () => {
+    S.theme = S.theme === 'dark' ? 'light' : 'dark';
+    store.set('romin-theme', S.theme);
+    applyThemeAndBrand();
+    $('#theme-btn').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon');
+  };
+  $('#out-btn').onclick = () => { S.user = null; renderLogin(); };
+  $('#switch-role').onclick = () => { S.user = null; renderLogin(); };
+}
+
+function go(r, replace) {
+  if (replace) { history.replaceState(null, '', '#' + r); route(); }
+  else if (location.hash === '#' + r) route();
+  else location.hash = r;
+}
+function route() {
+  if (!S.user) return;
+  let r = (location.hash || '#dashboard').slice(1);
+  if (!PAGES[r] || !canAccess(r)) r = 'dashboard';
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+  const v = $('#view');
+  v.innerHTML = `<div class="page">${PAGES[r].render()}</div>`;
+  v.scrollTop = 0;
+  if (PAGES[r].mount) PAGES[r].mount($('.page', v));
+}
+addEventListener('hashchange', route);
+
+/* =========================================================
+   DRAWERS: LEAD DETAIL + WORKING WHATSAPP COMPOSER
+   ========================================================= */
+function openLeadDrawer(l) {
+  const matches = DB.properties.filter(p => p.area === l.area || p.bhk === l.bhk).slice(0, 3);
+  const first = l.name.split(' ')[0];
+  const templates = [
+    { label: 'English Intro', text: `Hi ${first}, this is ${l.agent} from ${S.brand.name}. Thanks for your enquiry for a ${l.bhk} in ${l.area}. I have shortlisted 3 RERA-approved options within ${fmtShortINR(l.budget)}. Shall we schedule a quick site visit this weekend?` },
+    { label: 'Hinglish Friendly', text: `Namaste ${first} ji! Main ${l.agent} bol raha hun ${S.brand.name} se. Aapki ${l.area} mein ${l.bhk} ki requirement aayi thi. Humare paas ${fmtShortINR(l.budget)} ke andar best ready & under-construction options hain. Kab baat kar sakte hain?` },
+    { label: 'Brochure & Site Visit', text: `Hi ${first}, sharing the floor plan & cost sheet for ${matches[0]?.project || l.area} (${fmtShortINR(matches[0]?.price || l.budget)}). Let me know a convenient time for a site visit — I will share the live location pin.` }
+  ];
+
+  const d = openDrawer(
+    `<div class="who"><span class="av lg">${initials(l.name)}</span><div><h3 style="font-size:18px">${esc(l.name)}</h3><div class="muted" style="font-size:12.5px">${l.id} · ${l.source} · ${l.created}</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><span class="pill ${l.status === 'Booked' ? 'ok' : l.status === 'New' ? 'info' : 'warn'}">${l.status}</span>${l.slaMins !== null ? `<span class="tag ${l.slaMins < 0 ? 'bad' : 'gold'}">${ic('clock')}${l.slaMins < 0 ? 'SLA Breached' : l.slaMins + 'm left'}</span>` : ''}</div></div></div>`,
+    `
+    <div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:14px;box-shadow:none;background:var(--surface-2)">
+      <div style="font-family:var(--f-display);font-size:32px;font-weight:800;color:var(--primary)">${l.score}</div>
+      <div><b>AI Conversion Score</b><div class="muted" style="font-size:12.5px">${l.score >= 85 ? 'Hot Buyer — Call immediately for highest conversion.' : 'Warm Lead — Share brochure & book site visit.'}</div></div>
+    </div>
+    <div class="kv">
+      <div><small>Phone</small><b class="mono">${esc(maskPhone(l.phone))}</b></div>
+      <div><small>Budget</small><b>${fmtShortINR(l.budget)}</b></div>
+      <div><small>Requirement</small><b>${l.bhk} · ${l.area}</b></div>
+      <div><small>Assigned Agent</small><b>${l.agent}</b></div>
+    </div>
+    <div class="dr-sec">
+      <h4>Working WhatsApp Composer</h4>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        ${templates.map((t, i) => `<button type="button" class="btn sm ${i === 0 ? 'primary' : ''}" data-tpl="${i}">${t.label}</button>`).join('')}
+      </div>
+      <textarea class="fin" id="wa-msg" rows="4">${esc(templates[0].text)}</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn wa sm" id="wa-send">${ic('wa')}Open in WhatsApp</button>
+        <button class="btn sm" id="wa-copy">${ic('copy')}Copy Message</button>
+      </div>
+    </div>
+    <div class="dr-sec">
+      <h4>AI Matched Ahmedabad Properties</h4>
+      <div class="list">
+        ${matches.map(p => `<div class="li" style="cursor:pointer" data-prop="${p.id}"><div class="grow"><b>${p.project}</b><span>${p.bhk} · ${p.area} · ${p.sqft} sq.ft.</span></div><b style="color:var(--primary)">${fmtShortINR(p.price)}</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="dr-sec">
+      <h4>Activity Timeline</h4>
+      <div class="timeline">
+        <div>Lead captured via ${l.source}<small>${l.created}</small></div>
+        <div>Auto-assigned to ${l.agent} (Round-Robin)<small>${l.created}</small></div>
+        <div>Notes: ${esc(l.notes)}<small>System log</small></div>
+      </div>
+    </div>
+    `,
+    `<button class="btn primary" id="dr-visit">${ic('calendar')}Schedule Site Visit</button><button class="btn" id="dr-call">${ic('phone')}Mark Contacted</button>`
+  );
+
+  $$('[data-tpl]', d).forEach(b => b.onclick = () => {
+    $('#wa-msg', d).value = templates[+b.dataset.tpl].text;
+    $$('[data-tpl]', d).forEach(x => x.classList.toggle('primary', x === b));
+  });
+  $('#wa-send', d).onclick = () => openWhatsApp(l.phone, $('#wa-msg', d).value);
+  $('#wa-copy', d).onclick = () => copyText($('#wa-msg', d).value, 'WhatsApp message copied');
+  $$('[data-prop]', d).forEach(el => el.onclick = () => openPropertyDrawer(DB.properties.find(p => p.id === el.dataset.prop)));
+  $('#dr-call', d).onclick = () => { l.status = 'Contacted'; l.slaMins = null; closeLayer(); route(); toast(`${l.name} marked as Contacted`); };
+  $('#dr-visit', d).onclick = () => { closeLayer(); openScheduleVisitModal(l); };
+}
+
+function openPropertyDrawer(p) {
+  const msg = `Hi! Sharing details of *${p.project}* (${p.area}, Ahmedabad):\n• Config: ${p.bhk} (${p.sqft} sq.ft.)\n• Price: ${fmtShortINR(p.price)}\n• Status: ${p.status}\n• RERA ID: ${p.rera}\nLet me know if you'd like to schedule a site visit! — ${S.brand.name}`;
+  const d = openDrawer(
+    `<h3 style="font-size:18px">${esc(p.project)}</h3><div class="muted" style="font-size:12.5px;margin-top:2px">${p.area}, Ahmedabad · by ${p.builder}</div>`,
+    `
+    <div class="p-img" style="border-radius:12px;height:200px">
+      <img src="${p.img}" alt="${esc(p.project)}" onerror="this.style.display='none'">
+      <div class="badges"><span class="b-light">${p.status}</span><span class="b-gold">${p.bhk}</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div class="calc-big" style="color:var(--primary)">${fmtShortINR(p.price)}</div>
+      <span class="mono muted">${fmtINR(Math.round(p.price / p.sqft))}/sq.ft.</span>
+    </div>
+    <div class="kv">
+      <div><small>RERA Registration</small><b class="mono">${p.rera}</b></div>
+      <div><small>Super Built-up Area</small><b>${p.sqft.toLocaleString('en-IN')} sq.ft.</b></div>
+      <div><small>Property Type</small><b>${p.type} · ${p.bhk}</b></div>
+      <div><small>Facing / View</small><b>${p.facing}</b></div>
+    </div>
+    <div class="card" style="padding:12px 14px;background:var(--surface-2);box-shadow:none;font-size:12.5px">
+      <b>Gujarat Stamp Duty Estimate (4.9%):</b> ${fmtShortINR(p.price * 0.049)}<br>
+      <b>GST:</b> ${p.status === 'Ready to Move' ? '₹0 (Ready to Move — 0% GST)' : fmtShortINR(p.price * 0.05) + ' (5% Under-Construction)'}
+    </div>
+    `,
+    `<button class="btn wa" id="p-wa">${ic('wa')}Share on WhatsApp</button><button class="btn primary" id="p-calc">${ic('calc')}Open in EMI Calculator</button>`
+  );
+  $('#p-wa', d).onclick = () => { copyText(msg, 'Brochure text copied — opening WhatsApp'); window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener'); };
+  $('#p-calc', d).onclick = () => { S.calcPrice = p.price; closeLayer(); go('deal-desk'); };
+}
+
+function openScheduleVisitModal(prefillLead = null) {
+  const m = openModal(
+    'Schedule Site Visit',
+    `<div class="fgrid">
+      <div class="field full"><label>Client</label><select class="fin" id="sv-l">${DB.leads.map(l => `<option value="${l.id}" ${prefillLead?.id === l.id ? 'selected' : ''}>${esc(l.name)} (${l.area})</option>`).join('')}</select></div>
+      <div class="field full"><label>Property</label><select class="fin" id="sv-p">${DB.properties.map(p => `<option value="${p.id}">${esc(p.project)} · ${p.bhk} · ${p.area}</option>`).join('')}</select></div>
+      <div class="field"><label>Date</label><input class="fin" id="sv-d" type="date" value="2026-12-20"></div>
+      <div class="field"><label>Time</label><select class="fin" id="sv-t"><option>10:30 AM</option><option>12:00 PM</option><option>04:00 PM</option><option>05:30 PM</option></select></div>
+    </div>`,
+    `<button class="btn" data-close>Cancel</button><button class="btn primary" id="sv-ok">${ic('check')}Book Site Visit</button>`
+  );
+  $('[data-close]', m).onclick = closeLayer;
+  $('#sv-ok', m).onclick = () => {
+    const l = DB.leads.find(x => x.id === $('#sv-l', m).value) || DB.leads[0];
+    const p = DB.properties.find(x => x.id === $('#sv-p', m).value) || DB.properties[0];
+    DB.visits.unshift({ id: 'SV-' + (205 + DB.visits.length), client: l.name, phone: l.phone, project: p.project, area: p.area, date: $('#sv-d', m).value, time: $('#sv-t', m).value, agent: l.agent, status: 'Upcoming', rating: 0, feedback: '' });
+    l.status = 'Site Visit Planned';
+    closeLayer();
+    go('visits');
+    toast(`Site visit booked for ${l.name}`);
+  };
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+const PAGES = {};
+
+/* 1. DASHBOARD */
+PAGES.dashboard = {
+  render() {
+    const leads = scopedLeads(), deals = scopedDeals();
+    const untouched = leads.filter(l => l.status === 'New' && l.slaMins !== null);
+    const openPipe = deals.filter(d => d.stage !== 'Booking Closed').reduce((a, d) => a + d.value, 0);
+    const brokEarned = DB.payouts.reduce((a, p) => a + p.received, 0);
+    const upVisits = DB.visits.filter(v => v.status === 'Upcoming');
+    const hotLeads = leads.filter(l => l.status !== 'Booked').sort((a, b) => b.score - a.score).slice(0, 4);
+
+    const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const vals = [3.2, 4.1, 3.8, 5.4, 6.2, 7.8];
+    const maxV = 8.5;
+    const barSvg = `<svg viewBox="0 0 560 210" style="width:100%;height:auto;display:block">
+      ${[0, 2, 4, 6, 8].map(v => {
+        const y = 175 - (v / maxV) * 150;
+        return `<line x1="40" x2="545" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="${v ? '3 4' : ''}"/><text x="32" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--faint)">₹${v}Cr</text>`;
+      }).join('')}
+      ${vals.map((v, i) => {
+        const h = (v / maxV) * 150, x = 62 + i * 80, y = 175 - h;
+        return `<rect x="${x}" y="${y}" width="44" height="${h}" rx="6" fill="${i === 5 ? 'var(--gold)' : 'var(--primary)'}"><title>${months[i]}: ₹${v} Cr</title></rect>
+                <text x="${x + 22}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">₹${v}Cr</text>
+                <text x="${x + 22}" y="195" text-anchor="middle" font-size="11" fill="var(--faint)">${months[i]}</text>`;
+      }).join('')}
+    </svg>`;
+
+    const sources = {};
+    leads.forEach(l => sources[l.source] = (sources[l.source] || 0) + 1);
+    const srcRows = Object.entries(sources).sort((a, b) => b[1] - a[1]);
+    const maxS = Math.max(...srcRows.map(x => x[1]), 1);
+
+    return `
+      <div class="ph">
+        <div>
+          <h1>Good morning, ${esc(S.user.name.split(' ')[0])}</h1>
+          <p>${esc(S.brand.name)} · ${esc(S.brand.branch)} · <span class="tag teal">${esc(S.user.scope)}</span></p>
+        </div>
+        <div class="ph-r">
+          <button class="btn" data-go="deal-desk">${ic('calc')}EMI & Stamp Duty</button>
+          <button class="btn primary" id="d-new-lead">${ic('plus')}Add Lead</button>
+        </div>
+      </div>
+
+      ${untouched.length ? `
+      <div class="sla-banner">
+        <div class="left">${ic('alert')}<span><b>${untouched.length} Hot Leads untouched &gt; 15 mins</b> — ${S.security.autoReassign ? 'Auto-Reassign Active' : 'Manual Follow-up'}</span></div>
+        <button class="btn sm danger" data-go="leads">Review SLA Queue ${ic('arrow')}</button>
+      </div>` : ''}
+
+      <div class="kpis">
+        <div class="card kpi"><span class="kl">Active Leads<span>${ic('users')}</span></span><span class="kv">${leads.length}</span><span class="kd">▲ 24% vs last month</span></div>
+        <div class="card kpi"><span class="kl">Site Visits (This Week)<span>${ic('calendar')}</span></span><span class="kv">${upVisits.length}</span><span class="kd">${DB.visits.filter(v => v.status === 'Completed').length} completed recently</span></div>
+        <div class="card kpi"><span class="kl">Open Pipeline<span>${ic('kanban')}</span></span><span class="kv">${fmtShortINR(openPipe)}</span><span class="kd">${deals.length} active deals</span></div>
+        <div class="card kpi"><span class="kl">Brokerage Received<span>${ic('wallet')}</span></span><span class="kv">${fmtShortINR(brokEarned)}</span><span class="kd" style="color:var(--gold)">₹4.36 L pending payout</span></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-h"><div><h3>Monthly Closed Deal Value (₹ Cr)</h3><p>Total property value closed across Ahmedabad projects.</p></div><span class="tag gold">Dec Peak</span></div>
+          <div class="card-b">${barSvg}</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h3>Lead Sources</h3><p>Portal & ad performance this month.</p></div></div>
+          <div class="card-b hb">
+            ${srcRows.map(([k, v]) => `<div class="hb-r"><span>${k}</span><span class="t"><i style="width:${(v / maxS) * 100}%;background:var(--primary)"></i></span><span class="v">${v} leads</span></div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <div class="card-h"><div><h3>Hot Leads & SLA</h3><p>Highest AI score — call first.</p></div><a href="#leads" style="font-size:12.5px;font-weight:600">All</a></div>
+          <div class="card-b list" id="d-hot">
+            ${hotLeads.map(l => `
+              <div class="li" style="cursor:pointer" data-lid="${l.id}">
+                <span class="av">${initials(l.name)}</span>
+                <div class="grow"><b>${esc(l.name)}</b><span>${l.bhk} · ${l.area} · ${fmtShortINR(l.budget)}</span></div>
+                ${l.slaMins !== null ? `<span class="tag ${l.slaMins < 0 ? 'bad' : 'gold'}">${l.slaMins < 0 ? 'Breached' : l.slaMins + 'm'}</span>` : `<span class="tag teal">${l.score}</span>`}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><div><h3>Upcoming Site Visits</h3><p>Next scheduled visits.</p></div><a href="#visits" style="font-size:12.5px;font-weight:600">All</a></div>
+          <div class="card-b list">
+            ${upVisits.slice(0, 4).map(v => `
+              <div class="li">
+                <span class="date-badge"><small>DEC</small><b>${v.date.split('-')[2]}</b></span>
+                <div class="grow"><b>${esc(v.client)}</b><span>${v.time} · ${v.project}</span></div>
+                <span class="tag">${v.agent.split(' ')[0]}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><div><h3>Agent Target & Commission</h3><p>Monthly sales target vs achieved.</p></div></div>
+          <div class="card-b list">
+            ${AGENTS.map(a => {
+              const pct = Math.round((a.achieved / a.target) * 100);
+              return `<div class="li">
+                <span class="av">${initials(a.name)}</span>
+                <div class="grow"><b>${a.name}</b><span>${fmtShortINR(a.achieved)} / ${fmtShortINR(a.target)} (${pct}%)</span></div>
+                <b style="font-size:12.5px;color:var(--ok)">${fmtShortINR(a.comm)}</b>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  mount(p) {
+    $$('[data-go]', p).forEach(b => b.onclick = () => go(b.dataset.go));
+    $('#d-new-lead', p).onclick = () => { go('leads'); setTimeout(() => $('#add-lead-btn')?.click(), 60); };
+    $('#d-hot', p).onclick = e => {
+      const el = e.target.closest('[data-lid]');
+      if (el) openLeadDrawer(DB.leads.find(x => x.id === el.dataset.lid));
+    };
+  }
+};
+
+/* 2. LEADS MANAGEMENT */
+PAGES.leads = {
+  render() {
+    const areas = [...new Set(DB.leads.map(l => l.area))];
+    const sources = [...new Set(DB.leads.map(l => l.source))];
+    return `
+      <div class="ph">
+        <div><h1>Leads & SLA Control</h1><p>Click any lead to open AI score, matched properties & 1-click WhatsApp composer.</p></div>
+        <div class="ph-r">
+          <button class="btn" id="exp-csv">${ic('download')}Export CSV</button>
+          <button class="btn primary" id="add-lead-btn">${ic('plus')}New Lead</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <label class="search-in">${ic('search')}<input id="lq" placeholder="Search client name, area, BHK…"></label>
+          <select class="sel" id="lf-st"><option value="">All Statuses</option><option>New</option><option>Contacted</option><option>Site Visit Planned</option><option>Site Visit Done</option><option>Negotiation</option><option>Booked</option></select>
+          <select class="sel" id="lf-src"><option value="">All Sources</option>${sources.map(s => `<option>${s}</option>`).join('')}</select>
+          <select class="sel" id="lf-area"><option value="">All Areas</option>${areas.map(a => `<option>${a}</option>`).join('')}</select>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Client</th><th>Requirement</th><th class="num">Budget</th><th>Source</th><th>SLA / Score</th><th>Status</th><th>Agent</th><th>Quick Action</th></tr></thead>
+            <tbody id="ltb"></tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  },
+  mount(p) {
+    const draw = () => {
+      const q = $('#lq', p).value.toLowerCase();
+      const st = $('#lf-st', p).value, src = $('#lf-src', p).value, ar = $('#lf-area', p).value;
+      const rows = scopedLeads().filter(l =>
+        (!q || (l.name + l.area + l.bhk + l.phone).toLowerCase().includes(q)) &&
+        (!st || l.status === st) && (!src || l.source === src) && (!ar || l.area === ar)
+      );
+      $('#ltb', p).innerHTML = rows.map(l => `
+        <tr class="click" data-id="${l.id}">
+          <td><div class="who"><span class="av">${initials(l.name)}</span><div><b>${esc(l.name)}</b><span class="sub mono">${esc(maskPhone(l.phone))}</span></div></div></td>
+          <td><b>${l.bhk}</b><span class="sub">${l.area}</span></td>
+          <td class="num"><b>${fmtShortINR(l.budget)}</b></td>
+          <td><span class="tag">${l.source}</span></td>
+          <td>${l.slaMins !== null ? `<span class="tag ${l.slaMins < 0 ? 'bad' : 'gold'}">${ic('clock')}${l.slaMins < 0 ? 'Breached' : l.slaMins + 'm left'}</span>` : `<span class="score"><span class="bar"><i style="width:${l.score}%;background:var(--primary)"></i></span><b>${l.score}</b></span>`}</td>
+          <td><span class="pill ${l.status === 'Booked' ? 'ok' : l.status === 'New' ? 'info' : 'warn'}">${l.status}</span></td>
+          <td class="muted">${l.agent}</td>
+          <td><button class="btn sm wa" data-wa="${l.id}">${ic('wa')}WhatsApp</button></td>
+        </tr>
+      `).join('') || `<tr><td colspan="8" style="text-align:center;padding:32px" class="muted">No leads match your filters.</td></tr>`;
+    };
+    ['#lq', '#lf-st', '#lf-src', '#lf-area'].forEach(sel => $(sel, p).addEventListener('input', draw));
+    $('#ltb', p).onclick = e => {
+      const wa = e.target.closest('[data-wa]');
+      if (wa) { e.stopPropagation(); openLeadDrawer(DB.leads.find(x => x.id === wa.dataset.wa)); return; }
+      const tr = e.target.closest('tr[data-id]');
+      if (tr) openLeadDrawer(DB.leads.find(x => x.id === tr.dataset.id));
+    };
+    $('#exp-csv', p).onclick = () => {
+      if (S.security.lockExport && S.user.role !== 'Agency Owner / Admin') {
+        toast('Export blocked by Owner Anti-Theft Lock', 'warn');
+        return;
+      }
+      toast('Leads CSV exported (Owner authorized)');
+    };
+    $('#add-lead-btn', p).onclick = () => {
+      const m = openModal('Add New Ahmedabad Lead', `
+        <div class="fgrid">
+          <div class="field full"><label>Client Name</label><input class="fin" id="nl-n" placeholder="e.g. Chirag Patel"></div>
+          <div class="field"><label>Mobile (+91)</label><input class="fin" id="nl-p" placeholder="+91 98250 00000"></div>
+          <div class="field"><label>Source</label><select class="fin" id="nl-s"><option>99acres</option><option>MagicBricks</option><option>Housing.com</option><option>Meta Ads</option><option>WhatsApp</option><option>Referral</option></select></div>
+          <div class="field"><label>Preferred Area</label><select class="fin" id="nl-a"><option>Sindhu Bhavan Road</option><option>SG Highway</option><option>GIFT City</option><option>South Bopal</option><option>Shela</option><option>Science City</option><option>Ambli</option><option>Bodakdev</option></select></div>
+          <div class="field"><label>Config</label><select class="fin" id="nl-b"><option>2 BHK</option><option selected>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>Commercial</option></select></div>
+          <div class="field full"><label>Budget (in ₹ Lakhs, e.g. 120 for ₹1.2 Cr)</label><input class="fin" id="nl-v" type="number" value="120"></div>
+        </div>`,
+        `<button class="btn" data-close>Cancel</button><button class="btn primary" id="nl-ok">${ic('check')}Create Lead</button>`
+      );
+      $('[data-close]', m).onclick = closeLayer;
+      $('#nl-ok', m).onclick = () => {
+        const name = $('#nl-n', m).value.trim();
+        if (!name) { toast('Enter client name', 'warn'); return; }
+        DB.leads.unshift({
+          id: 'LD-' + (413 + DB.leads.length),
+          name, phone: $('#nl-p', m).value.trim() || '+91 98250 11223',
+          source: $('#nl-s', m).value, area: $('#nl-a', m).value, bhk: $('#nl-b', m).value,
+          budget: (Number($('#nl-v', m).value) || 100) * 100000,
+          status: 'New', agent: S.user.role === 'Sales Executive' ? S.user.name : 'Neha Desai',
+          score: 85, slaMins: 15, notes: 'Added manually from CRM.', created: 'Just now'
+        });
+        closeLayer(); draw(); toast(`${name} added — 15m SLA started`);
+      };
+    };
+    draw();
+  }
+};
+
+/* 3. DEAL PIPELINE (DRAG & DROP KANBAN) */
+PAGES.pipeline = {
+  render() {
+    const D = scopedDeals();
+    const total = D.reduce((a, d) => a + d.value, 0);
+    return `
+      <div class="ph">
+        <div><h1>Deal Pipeline</h1><p>Drag & drop deals across stages. Stage totals in ₹ Cr/L update live.</p></div>
+        <div class="ph-r"><span class="tag teal">Total Pipeline: ${fmtShortINR(total)}</span></div>
+      </div>
+      <div class="kanban" id="kb">
+        ${STAGES.map(st => {
+          const items = D.filter(d => d.stage === st.name);
+          const sum = items.reduce((a, d) => a + d.value, 0);
+          return `
+            <div class="kcol" data-stage="${st.name}">
+              <div class="kcol-h">
+                <b><i style="background:${st.color}"></i>${st.name} <span class="tag" style="padding:1px 6px">${items.length}</span></b>
+                <span>${fmtShortINR(sum)}</span>
+              </div>
+              ${items.map(d => `
+                <div class="kc" draggable="true" data-did="${d.id}">
+                  <b style="font-size:13.5px">${esc(d.client)}</b>
+                  <span class="muted" style="font-size:12px">${esc(d.project)}</span>
+                  <div class="r" style="margin-top:4px">
+                    <b style="color:var(--primary);font-size:13px">${fmtShortINR(d.value)}</b>
+                    <span class="tag">${d.agent.split(' ')[0]}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`;
+        }).join('')}
+      </div>
+    `;
+  },
+  mount(p) {
+    let dragId = null;
+    const kb = $('#kb', p);
+    kb.addEventListener('dragstart', e => {
+      const c = e.target.closest('.kc');
+      if (!c) return;
+      dragId = c.dataset.did;
+      c.classList.add('drag');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    kb.addEventListener('dragend', e => e.target.closest('.kc')?.classList.remove('drag'));
+    $$('.kcol', kb).forEach(col => {
+      col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', () => col.classList.remove('over'));
+      col.addEventListener('drop', e => {
+        e.preventDefault(); col.classList.remove('over');
+        const d = DB.deals.find(x => x.id === dragId);
+        if (d && d.stage !== col.dataset.stage) {
+          d.stage = col.dataset.stage;
+          route();
+          toast(`${d.client} moved to ${d.stage}`);
+        }
+      });
+    });
+    kb.addEventListener('click', e => {
+      const c = e.target.closest('.kc');
+      if (!c) return;
+      const d = DB.deals.find(x => x.id === c.dataset.did);
+      const l = DB.leads.find(x => x.id === d?.leadId);
+      if (l) openLeadDrawer(l);
+    });
+  }
+};
+
+/* 4. PROPERTY INVENTORY (CARDS & LIST) */
+PAGES.properties = {
+  render() {
+    const areas = [...new Set(DB.properties.map(p => p.area))];
+    return `
+      <div class="ph">
+        <div><h1>Ahmedabad Property Inventory</h1><p>${DB.properties.length} RERA-verified listings across prime Ahmedabad micro-markets.</p></div>
+        <div class="ph-r">
+          <div class="seg">
+            <button data-v="cards" class="${S.propView === 'cards' ? 'on' : ''}">${ic('grid')}Cards</button>
+            <button data-v="list" class="${S.propView === 'list' ? 'on' : ''}">${ic('list')}List</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:12px 14px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label class="search-in">${ic('search')}<input id="pq" placeholder="Search project, area, RERA ID…"></label>
+          <select class="sel" id="pf-a"><option value="">All Areas</option>${areas.map(a => `<option>${a}</option>`).join('')}</select>
+          <select class="sel" id="pf-b"><option value="">All BHK</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>5 BHK</option><option>Commercial</option></select>
+          <select class="sel" id="pf-s"><option value="">All Status</option><option>Ready to Move</option><option>Under Construction</option></select>
+        </div>
+      </div>
+      <div id="p-out"></div>
+    `;
+  },
+  mount(p) {
+    $$('[data-v]', p).forEach(b => b.onclick = () => { S.propView = b.dataset.v; route(); });
+    const draw = () => {
+      const q = $('#pq', p).value.toLowerCase();
+      const ar = $('#pf-a', p).value, bhk = $('#pf-b', p).value, st = $('#pf-s', p).value;
+      const rows = DB.properties.filter(x =>
+        (!q || (x.project + x.area + x.rera + x.builder).toLowerCase().includes(q)) &&
+        (!ar || x.area === ar) && (!bhk || x.bhk === bhk) && (!st || x.status === st)
+      );
+      if (S.propView === 'cards') {
+        $('#p-out', p).innerHTML = `<div class="pgrid">${rows.map(x => propCardHtml(x)).join('')}</div>`;
+      } else {
+        $('#p-out', p).innerHTML = `<div class="card"><div class="tbl-wrap"><table>
+          <thead><tr><th>Project</th><th>Area</th><th>Config</th><th>Area (sq.ft.)</th><th class="num">Price</th><th>Status</th><th>RERA ID</th></tr></thead>
+          <tbody>${rows.map(x => `<tr class="click" data-pid="${x.id}"><td><b>${x.project}</b><span class="sub">${x.builder}</span></td><td>${x.area}</td><td><span class="tag">${x.bhk}</span></td><td>${x.sqft.toLocaleString('en-IN')}</td><td class="num"><b style="color:var(--primary)">${fmtShortINR(x.price)}</b></td><td><span class="pill ${x.status === 'Ready to Move' ? 'ok' : 'warn'}">${x.status}</span></td><td class="mono muted">${x.rera}</td></tr>`).join('')}</tbody>
+        </table></div></div>`;
+      }
+      $$('[data-pid]', $('#p-out', p)).forEach(el => el.onclick = () => openPropertyDrawer(DB.properties.find(x => x.id === el.dataset.pid)));
+    };
+    ['#pq', '#pf-a', '#pf-b', '#pf-s'].forEach(sel => $(sel, p).addEventListener('input', draw));
+    draw();
+  }
+};
+
+function propCardHtml(x, matchPct = null) {
+  return `
+    <div class="card pc" data-pid="${x.id}">
+      <div class="p-img">
+        <img src="${x.img}" alt="${esc(x.project)}" loading="lazy" onerror="this.style.display='none'">
+        <div class="badges"><span class="b-light">${x.status}</span><span class="b-gold">${x.bhk}</span></div>
+        ${matchPct ? `<span class="match-b">${matchPct}% Match</span>` : ''}
+      </div>
+      <div class="pc-b">
+        <div class="price">${fmtShortINR(x.price)}</div>
+        <b style="font-size:15px">${esc(x.project)}</b>
+        <div class="meta"><span>${ic('pin')} ${x.area}</span><span>${x.sqft.toLocaleString('en-IN')} sq.ft.</span></div>
+        <div style="margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:center">
+          <span class="mono faint" style="font-size:11px">${x.rera}</span>
+          <span class="tag teal">View</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* 5. SITE VISITS */
+PAGES.visits = {
+  render() {
+    const up = DB.visits.filter(v => v.status === 'Upcoming');
+    const past = DB.visits.filter(v => v.status === 'Completed');
+    const list = S.visitTab === 'upcoming' ? up : past;
+    return `
+      <div class="ph">
+        <div><h1>Site Visits</h1><p>Track scheduled client visits, send WhatsApp location reminders & log feedback.</p></div>
+        <div class="ph-r">
+          <div class="seg">
+            <button data-vt="upcoming" class="${S.visitTab === 'upcoming' ? 'on' : ''}">Upcoming (${up.length})</button>
+            <button data-vt="past" class="${S.visitTab === 'past' ? 'on' : ''}">Completed (${past.length})</button>
+          </div>
+          <button class="btn primary" id="new-sv">${ic('plus')}Schedule Visit</button>
+        </div>
+      </div>
+      <div class="grid2e" id="sv-list">
+        ${list.map(v => `
+          <div class="card" style="padding:16px;display:flex;gap:14px;align-items:flex-start">
+            <span class="date-badge" style="width:52px"><small>DEC</small><b style="font-size:19px">${v.date.split('-')[2]}</b></span>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(v.client)}</b><span class="pill ${v.status === 'Upcoming' ? 'info' : 'ok'}">${v.status}</span></div>
+              <span class="muted" style="font-size:12.5px">${v.time} · ${v.project} (${v.area}) · Agent: ${v.agent}</span>
+              ${v.status === 'Completed' ? `<div style="color:var(--gold);font-size:13px">${'★'.repeat(v.rating)}${'☆'.repeat(5 - v.rating)} <span class="muted" style="color:var(--muted)">— ${esc(v.feedback)}</span></div>` : `
+              <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">
+                <button class="btn sm wa" data-rem="${v.id}">${ic('wa')}WhatsApp Reminder</button>
+                <button class="btn sm" data-done="${v.id}">${ic('check')}Mark Completed</button>
+              </div>`}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  },
+  mount(p) {
+    $$('[data-vt]', p).forEach(b => b.onclick = () => { S.visitTab = b.dataset.vt; route(); });
+    $('#new-sv', p).onclick = () => openScheduleVisitModal();
+    $('#sv-list', p).onclick = e => {
+      const rem = e.target.closest('[data-rem]');
+      if (rem) {
+        const v = DB.visits.find(x => x.id === rem.dataset.rem);
+        openWhatsApp(v.phone, `Hi ${v.client.split(' ')[0]}, reminder for your site visit at *${v.project}* (${v.area}) on ${v.date} at ${v.time}. Reply if you need the Google Maps location pin! — ${S.brand.name}`);
+        return;
+      }
+      const dn = e.target.closest('[data-done]');
+      if (dn) {
+        const v = DB.visits.find(x => x.id === dn.dataset.done);
+        const m = openModal('Complete Site Visit · ' + v.client, `
+          <div class="field"><label>Client Interest Rating</label><select class="fin" id="vr"><option value="5">5 ★ — Ready to Book</option><option value="4">4 ★ — Strong Interest</option><option value="3">3 ★ — Considering</option><option value="2">2 ★ — Not a Fit</option></select></div>
+          <div class="field"><label>Client Feedback</label><textarea class="fin" id="vf" placeholder="What did they like or ask about?"></textarea></div>`,
+          `<button class="btn" data-close>Cancel</button><button class="btn primary" id="v-ok">${ic('check')}Save Feedback</button>`
+        );
+        $('[data-close]', m).onclick = closeLayer;
+        $('#v-ok', m).onclick = () => {
+          v.status = 'Completed'; v.rating = +$('#vr', m).value; v.feedback = $('#vf', m).value.trim() || 'Positive visit, follow up scheduled.';
+          closeLayer(); route(); toast('Site visit completed & feedback saved');
+        };
+      }
+    };
+  }
+};
+
+/* 6. DEAL DESK (GUJARAT EMI + STAMP DUTY + GST CALCULATOR) */
+PAGES['deal-desk'] = {
+  render() {
+    return `
+      <div class="ph">
+        <div><h1>Deal Desk · Gujarat EMI & Stamp Duty</h1><p>Calculate exact buyer costs live in front of the client — Stamp Duty, Female Registration benefit, GST & Home Loan EMI.</p></div>
+        <span class="tag gold">Gujarat RERA Ready</span>
+      </div>
+      <div class="grid2e">
+        <div class="card">
+          <div class="card-h"><div><h3>Property & Loan Inputs</h3><p>Slide to adjust numbers in real time.</p></div></div>
+          <div class="card-b" style="display:flex;flex-direction:column;gap:16px">
+            <div class="field"><label style="display:flex;justify-content:space-between"><span>Property Value</span><b id="c-pv-l"></b></label><input type="range" id="c-pv" min="3000000" max="100000000" step="500000" value="${S.calcPrice}"></div>
+            <div class="field"><label style="display:flex;justify-content:space-between"><span>Down Payment</span><b id="c-dp-l"></b></label><input type="range" id="c-dp" min="10" max="100" step="5" value="20"></div>
+            <div class="field"><label style="display:flex;justify-content:space-between"><span>Home Loan Interest Rate</span><b id="c-rt-l"></b></label><input type="range" id="c-rt" min="7.5" max="11" step="0.1" value="8.5"></div>
+            <div class="field"><label style="display:flex;justify-content:space-between"><span>Loan Tenure</span><b id="c-yr-l"></b></label><input type="range" id="c-yr" min="5" max="30" step="1" value="20"></div>
+            <div class="field"><label style="display:flex;justify-content:space-between"><span>Brokerage</span><b id="c-br-l"></b></label><input type="range" id="c-br" min="0" max="2" step="0.25" value="1"></div>
+            <div style="display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px solid var(--line)">
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600"><input type="checkbox" id="c-fem" checked style="width:17px;height:17px;accent-color:var(--primary)"> Female Buyer (Gujarat Benefit: 0% Registration Fee vs 1% Male)</label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600"><input type="checkbox" id="c-uc" style="width:17px;height:17px;accent-color:var(--primary)"> Under-Construction Property (5% GST; 0% if Ready to Move)</label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600"><input type="checkbox" id="c-cash" style="width:17px;height:17px;accent-color:var(--primary)"> 100% Cash Buyer (No Home Loan)</label>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h3>Buyer Cost Sheet</h3><p>Transparent breakdown for client closing.</p></div><button class="btn sm wa" id="c-wa">${ic('wa')}Share on WhatsApp</button></div>
+          <div class="card-b" id="c-out"></div>
+        </div>
+      </div>
+    `;
+  },
+  mount(p) {
+    let lastSummary = '';
+    const calc = () => {
+      const pv = +$('#c-pv', p).value; S.calcPrice = pv;
+      const dpPct = +$('#c-dp', p).value;
+      const rt = +$('#c-rt', p).value;
+      const yr = +$('#c-yr', p).value;
+      const brPct = +$('#c-br', p).value;
+      const fem = $('#c-fem', p).checked;
+      const uc = $('#c-uc', p).checked;
+      const cash = $('#c-cash', p).checked;
+
+      $('#c-pv-l', p).textContent = fmtShortINR(pv);
+      $('#c-dp-l', p).textContent = cash ? '100% (Cash)' : `${dpPct}% · ${fmtShortINR(pv * dpPct / 100)}`;
+      $('#c-rt-l', p).textContent = rt.toFixed(1) + '% p.a.';
+      $('#c-yr-l', p).textContent = yr + ' Years';
+      $('#c-br-l', p).textContent = brPct + '%';
+
+      const dp = cash ? pv : pv * (dpPct / 100);
+      const loan = cash ? 0 : pv - dp;
+      const r = rt / 1200, n = yr * 12;
+      const emi = loan ? (loan * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) : 0;
+      const stamp = pv * 0.049;
+      const reg = fem ? 0 : pv * 0.01;
+      const gst = uc ? pv * 0.05 : 0;
+      const brok = pv * (brPct / 100);
+      const upfront = dp + stamp + reg + gst + brok;
+
+      lastSummary = `*Property Cost Sheet — ${S.brand.name}*\n• Property Value: ${fmtShortINR(pv)}\n• Down Payment: ${fmtShortINR(dp)}\n• Loan Amount: ${fmtShortINR(loan)}\n• Monthly EMI (${yr} yrs @ ${rt}%): ${cash ? 'Nil' : fmtINR(emi)}\n• Gujarat Stamp Duty (4.9%): ${fmtShortINR(stamp)}\n• Registration (${fem ? '0% Female' : '1% Male'}): ${fmtShortINR(reg)}\n• GST (${uc ? '5% UC' : '0% Ready'}): ${fmtShortINR(gst)}\n• Brokerage (${brPct}%): ${fmtShortINR(brok)}\n*Total Upfront Needed: ${fmtShortINR(upfront)}*`;
+
+      $('#c-out', p).innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+          <div style="padding:12px;border-radius:10px;background:var(--surface-2)"><small class="muted">Monthly EMI</small><div class="calc-big" style="color:var(--primary)">${cash ? '₹0' : fmtINR(emi)}</div></div>
+          <div style="padding:12px;border-radius:10px;background:var(--surface-2)"><small class="muted">Total Upfront Cash</small><div class="calc-big">${fmtShortINR(upfront)}</div></div>
+        </div>
+        <div>
+          <div class="calc-row"><span>Down Payment</span><b>${fmtShortINR(dp)}</b></div>
+          <div class="calc-row"><span>Loan Amount</span><b>${fmtShortINR(loan)}</b></div>
+          <div class="calc-row"><span>Gujarat Stamp Duty (4.9%)</span><b>${fmtShortINR(stamp)}</b></div>
+          <div class="calc-row"><span>Registration Fee (${fem ? '0% Female Benefit' : '1% Male'})</span><b style="color:${fem ? 'var(--ok)' : 'inherit'}">${fmtShortINR(reg)}</b></div>
+          <div class="calc-row"><span>GST (${uc ? '5% Under-Construction' : '0% Ready to Move'})</span><b>${fmtShortINR(gst)}</b></div>
+          <div class="calc-row"><span>Brokerage (${brPct}%)</span><b>${fmtShortINR(brok)}</b></div>
+          <div class="calc-row" style="border-top:2px solid var(--line);font-size:15px"><b>Total Upfront Needed</b><b style="color:var(--primary)">${fmtShortINR(upfront)}</b></div>
+        </div>
+        ${fem ? `<div class="tag ok" style="margin-top:12px;padding:8px 12px;width:100%">${ic('check')}Female buyer saves ${fmtShortINR(pv * 0.01)} on Gujarat Registration Fee!</div>` : ''}
+      `;
+    };
+    $$('input', p).forEach(i => i.addEventListener('input', calc));
+    $('#c-wa', p).onclick = () => { copyText(lastSummary, 'Cost sheet copied — opening WhatsApp'); window.open(`https://wa.me/?text=${encodeURIComponent(lastSummary)}`, '_blank', 'noopener'); };
+    calc();
+  }
+};
+
+/* 7. BROKERAGE & PAYOUTS */
+PAGES.payouts = {
+  render() {
+    const total = DB.payouts.reduce((a, x) => a + x.brokerage, 0);
+    const rec = DB.payouts.reduce((a, x) => a + x.received, 0);
+    const pend = total - rec;
+    return `
+      <div class="ph">
+        <div><h1>Brokerage & Payouts</h1><p>Track builder/client brokerage invoices, pending collections & agent commission splits.</p></div>
+        <button class="btn primary" id="rec-pay">${ic('plus')}Record Payment</button>
+      </div>
+      <div class="kpis">
+        <div class="card kpi"><span class="kl">Total Brokerage Billed</span><span class="kv">${fmtShortINR(total)}</span></div>
+        <div class="card kpi"><span class="kl">Received</span><span class="kv" style="color:var(--ok)">${fmtShortINR(rec)}</span></div>
+        <div class="card kpi"><span class="kl">Pending Payouts</span><span class="kv" style="color:var(--bad)">${fmtShortINR(pend)}</span></div>
+        <div class="card kpi"><span class="kl">Agent Commission Pool</span><span class="kv" style="color:var(--gold)">${fmtShortINR(DB.payouts.reduce((a, x) => a + x.brokerage * (x.splitPct / 100), 0))}</span></div>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table>
+        <thead><tr><th>Invoice</th><th>Builder / Party</th><th>Project & Client</th><th class="num">Deal Value</th><th class="num">Brokerage</th><th class="num">Received</th><th>Agent Split</th><th>Status</th></tr></thead>
+        <tbody>${DB.payouts.map(x => `
+          <tr>
+            <td class="mono"><b>${x.id}</b><span class="sub">${x.date}</span></td>
+            <td><b>${esc(x.party)}</b></td>
+            <td>${esc(x.project)}<span class="sub">${esc(x.client)}</span></td>
+            <td class="num">${fmtShortINR(x.dealValue)}</td>
+            <td class="num"><b>${fmtShortINR(x.brokerage)}</b><span class="sub">${x.rate}%</span></td>
+            <td class="num" style="color:var(--ok)"><b>${fmtShortINR(x.received)}</b></td>
+            <td>${x.agent}<span class="sub">${x.splitPct}% (${fmtShortINR(x.brokerage * x.splitPct / 100)})</span></td>
+            <td><span class="pill ${x.status === 'Received' ? 'ok' : x.status === 'Partial' ? 'warn' : 'bad'}">${x.status}</span></td>
+          </tr>
+        `).join('')}</tbody>
+      </table></div></div>
+    `;
+  },
+  mount(p) {
+    $('#rec-pay', p).onclick = () => {
+      const open = DB.payouts.filter(x => x.received < x.brokerage);
+      if (!open.length) { toast('All brokerage invoices are fully paid!'); return; }
+      const m = openModal('Record Brokerage Payment', `
+        <div class="field"><label>Invoice</label><select class="fin" id="rp-i">${open.map(x => `<option value="${x.id}">${x.id} · ${x.party} (Due: ${fmtShortINR(x.brokerage - x.received)})</option>`).join('')}</select></div>
+        <div class="field"><label>Amount Received (₹)</label><input class="fin" id="rp-a" type="number" value="${open[0].brokerage - open[0].received}"></div>`,
+        `<button class="btn" data-close>Cancel</button><button class="btn primary" id="rp-ok">${ic('check')}Record</button>`
+      );
+      $('[data-close]', m).onclick = closeLayer;
+      $('#rp-ok', m).onclick = () => {
+        const inv = DB.payouts.find(x => x.id === $('#rp-i', m).value);
+        const amt = +$('#rp-a', m).value || 0;
+        inv.received = Math.min(inv.brokerage, inv.received + amt);
+        inv.status = inv.received >= inv.brokerage ? 'Received' : 'Partial';
+        closeLayer(); route(); toast(`${fmtShortINR(amt)} recorded for ${inv.id}`);
+      };
+    };
+  }
+};
+
+/* 8. AI SMART SEARCH */
+PAGES['smart-search'] = {
+  render() {
+    const chips = [
+      '3 BHK in South Bopal under 1.2 Cr',
+      '4 BHK Sindhu Bhavan ready to move',
+      'GIFT City investment under 1.5 Cr',
+      'Commercial office SG Highway',
+      '5 BHK Villa in Ambli'
+    ];
+    return `
+      <div class="ph"><div><h1>AI Smart Inventory Search</h1><p>Type what the buyer asked in plain English — instant matching across Ahmedabad listings.</p></div></div>
+      <div class="ss-hero">
+        <div class="ss-row">
+          <div class="inp-w">${ic('search')}<input id="ss-in" value="${esc(S.smartQuery)}" placeholder="e.g. 3 BHK in South Bopal under 1.2 Cr ready to move"></div>
+          <button class="btn gold lg" id="ss-go">${ic('spark')}Find Matches</button>
+        </div>
+        <div class="ss-chips">${chips.map(c => `<button type="button">${c}</button>`).join('')}</div>
+      </div>
+      <div id="ss-out"></div>
+    `;
+  },
+  mount(p) {
+    const run = q => {
+      S.smartQuery = q;
+      $('#ss-in', p).value = q;
+      const s = q.toLowerCase();
+      const bhkM = s.match(/(\d)\s*bhk/);
+      const bhk = bhkM ? bhkM[1] + ' BHK' : /commercial|office/.test(s) ? 'Commercial' : null;
+      const crM = s.match(/(?:under|below|max)\s*([\d.]+)\s*cr/);
+      const lM = s.match(/(?:under|below|max)\s*([\d.]+)\s*(?:l|lakh)/);
+      const maxP = crM ? parseFloat(crM[1]) * 1e7 : lM ? parseFloat(lM[1]) * 1e5 : null;
+      const ready = /ready/.test(s) ? 'Ready to Move' : /under.?const/.test(s) ? 'Under Construction' : null;
+      const areas = [...new Set(DB.properties.map(x => x.area))];
+      const area = areas.find(a => s.includes(a.toLowerCase()) || (a === 'Sindhu Bhavan Road' && (s.includes('sindhu bhavan') || s.includes('sbr'))));
+
+      const ranked = DB.properties.map(x => {
+        let score = 60;
+        if (bhk) score += x.bhk === bhk ? 25 : -40;
+        if (area) score += x.area === area ? 25 : -20;
+        if (maxP) score += x.price <= maxP ? 15 : -45;
+        if (ready) score += x.status === ready ? 12 : -25;
+        return { x, score: Math.min(99, score) };
+      }).filter(r => r.score >= 55).sort((a, b) => b.score - a.score);
+
+      const tags = [bhk && `Config: ${bhk}`, area && `Area: ${area}`, maxP && `Max: ${fmtShortINR(maxP)}`, ready && `Status: ${ready}`].filter(Boolean);
+      $('#ss-out', p).innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <b>${ranked.length} Matching Properties</b>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${tags.map(t => `<span class="tag teal">${t}</span>`).join('') || '<span class="tag">Showing all matches</span>'}</div>
+        </div>
+        <div class="pgrid">${ranked.map(r => propCardHtml(r.x, r.score)).join('')}</div>
+      `;
+      $$('[data-pid]', $('#ss-out', p)).forEach(el => el.onclick = () => openPropertyDrawer(DB.properties.find(x => x.id === el.dataset.pid)));
+    };
+    $('#ss-go', p).onclick = () => run($('#ss-in', p).value);
+    $('#ss-in', p).onkeydown = e => { if (e.key === 'Enter') run(e.target.value); };
+    $$('.ss-chips button', p).forEach(b => b.onclick = () => run(b.textContent));
+    run(S.smartQuery || '3 BHK in South Bopal under 1.2 Cr');
+  }
+};
+
+/* 9. OWNER SECURITY & ANTI-THEFT SETTINGS */
+PAGES.settings = {
+  render() {
+    return `
+      <div class="ph"><div><h1>Owner Security & White-Label Brand</h1><p>Protect your client database from data theft and customize the CRM for any agency in seconds.</p></div></div>
+      <div class="grid2e">
+        <div class="card">
+          <div class="card-h"><div><h3>Anti-Theft & SLA Controls</h3><p>Built specifically for Indian brokerage owners.</p></div><span class="tag ok">Owner Only</span></div>
+          <div class="card-b">
+            <div class="switch-row">
+              <div><b>Mask Client Phone Numbers for Agents</b><div class="muted" style="font-size:12.5px">Shows +91 98XXXX4120 to Sales Executives while still allowing 1-click WhatsApp/Call.</div></div>
+              <label class="sw"><input type="checkbox" id="s-mask" ${S.security.maskPhones ? 'checked' : ''}><span></span></label>
+            </div>
+            <div class="switch-row">
+              <div><b>Lock CSV / Excel Export</b><div class="muted" style="font-size:12.5px">Prevents agents from downloading your lead database when leaving the company.</div></div>
+              <label class="sw"><input type="checkbox" id="s-exp" ${S.security.lockExport ? 'checked' : ''}><span></span></label>
+            </div>
+            <div class="switch-row">
+              <div><b>Auto-Reassign Lead if Untouched in 15 mins</b><div class="muted" style="font-size:12.5px">Automatically rotates hot portal leads to the next available agent on SLA breach.</div></div>
+              <label class="sw"><input type="checkbox" id="s-sla" ${S.security.autoReassign ? 'checked' : ''}><span></span></label>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div><h3>White-Label Brand Customizer</h3><p>Pitch this CRM under your client's own brand name.</p></div></div>
+          <div class="card-b" style="display:flex;flex-direction:column;gap:12px">
+            <div class="kv">
+              <div><small>Current Brand</small><b>${esc(S.brand.name)}</b></div>
+              <div><small>Branch / City</small><b>${esc(S.brand.branch)}</b></div>
+            </div>
+            <button class="btn primary" id="s-brand">${ic('palette')}Open Brand Customizer</button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+  mount(p) {
+    const save = () => {
+      S.security = { maskPhones: $('#s-mask', p).checked, lockExport: $('#s-exp', p).checked, autoReassign: $('#s-sla', p).checked };
+      store.set('romin-sec', S.security);
+      toast('Security settings updated');
+    };
+    ['#s-mask', '#s-exp', '#s-sla'].forEach(sel => $(sel, p).onchange = save);
+    $('#s-brand', p).onclick = openBrandModal;
+  }
+};
+
+/* Boot */
+renderLogin();
+</script>
+</body>
+</html>
